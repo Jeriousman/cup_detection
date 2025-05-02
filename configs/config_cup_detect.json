@@ -1,0 +1,17 @@
+{
+    "device" : "cpu",
+    "seed" : 0,
+    "num_classes" : 2,
+    "model_name" : "vit_base_patch32_384",
+    "ckpt_path" : "./weights/vit_base_patch32_384_epochs40_250205-173851127.pth",
+    "cam_ip": "192.168.254.2",
+    "username": "admin",
+    "password": "sdt_beat",
+    "nvr_ip": "192.168.190.85",
+    "target_pan": "40",
+    "target_tilt": "395",
+    "target_zoom": "30",
+    "return_pan": "300",
+    "return_tilt": "480",
+    "return_zoom": "10"
+}

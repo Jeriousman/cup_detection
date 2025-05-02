@@ -1,0 +1,1 @@
+mosquitto_pub -h localhost -p 8883 -t ml/cup_detection -m "Hello, MQTT!" --cafile rootCa.crt --cert server.crt --key server.key

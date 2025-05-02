@@ -1,0 +1,13 @@
+[Unit]
+Description=Socket server for snapshot 
+
+[Service]
+Type=simple
+ExecStart=/home/sdt/worksapce/mlmv/cup_detection/cup_detection.sh
+StandardError=file:/var/log/cup_detection_error.log
+Restart=on-failure
+WorkingDirectory=/home/sdt/worksapce/mlmv/cup_detection
+ExecStop=/bin/kill $MAINPID
+
+[Install]
+WantedBy=multi-user.target

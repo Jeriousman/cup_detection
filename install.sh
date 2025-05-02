@@ -1,4 +1,4 @@
-python -m venv venv
+python3 -m venv venv
 sleep 5
 source /home/sdt/worksapce/mlmv/cup_detection/venv/bin/activate
 sleep 1

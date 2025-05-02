@@ -1,29 +1,8 @@
-# README #
+# setup 순서 #
 
-This README would normally document whatever steps are necessary to get your application up and running.
-
-### What is this repository for? ###
-
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
-
-### How do I get set up? ###
-
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
-
-### Contribution guidelines ###
-
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+1. 아래 경로가 없다면 생성, 있다면 이동
+	`/home/sdt/worksapce/mlmv/`  
+2. Repository clone  
+3. cd cup_detection  
+4. chmod 777 install.sh  
+5. sudo ./install.sh

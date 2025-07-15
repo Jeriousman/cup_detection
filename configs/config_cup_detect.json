@@ -3,7 +3,7 @@
     "seed" : 0,
     "num_classes" : 2,
     "model_name" : "vit_base_patch32_384",
-    "ckpt_path" : "./weights/vit_base_patch32_384_epochs40_250205-173851127.pth",
+    "ckpt_path" : "./weights/vit_base_patch32_384_epochs100_250703-110334461.pth",
     "cam_ip": "192.168.254.2",
     "username": "admin",
     "password": "sdt_beat",

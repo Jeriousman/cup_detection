@@ -3,6 +3,17 @@
 # Learn more about .gitignore:
 #     https://www.atlassian.com/git/tutorials/saving-changes/gitignore
 
+
+#weight folder
+weights/
+#img forler
+cup_detection_img/
+#venv
+venv/
+#key
+*.crt
+*.key
+
 # Node artifact files
 node_modules/
 dist/

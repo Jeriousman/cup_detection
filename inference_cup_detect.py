@@ -24,7 +24,7 @@ import ssl
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-
+os.makedirs('./logs',exist_ok=True)
 log_fileHandler = logging.handlers.RotatingFileHandler(
     filename=f"./logs/cup_detection.log",
     maxBytes=1024000,
@@ -255,10 +255,11 @@ class Model():
         image = Image.open(img_path)
         #cropped_img_L = image.crop((340, 0, 1350, image.height)) 
         #cropped_img_R = image.crop((1320, 0, image.width-230, image.height))
-        cropped_img_L = image.crop((int(image.width*0.133), 0, int(image.width*0.527), image.height))
-        cropped_img_R = image.crop((int(image.width*0.516), 0, int(image.width*0.85), image.height))
-        cropped_img_L.save(f'{RESULT_FOLDER}/cropped_img_L.jpg')
-        cropped_img_R.save(f'{RESULT_FOLDER}/cropped_img_R.jpg')
+        cropped_img_L = image.crop((int(image.width*0.08), 0, int(image.width*0.45), image.height*0.8))
+        cropped_img_R = image.crop((int(image.width*0.516), 0, int(image.width*0.85), image.height*0.8))
+        
+        #cropped_img_L.save(f'{RESULT_FOLDER}/cropped_img_L.jpg')
+        #cropped_img_R.save(f'{RESULT_FOLDER}/cropped_img_R.jpg')
 
 
         t_image_L = self.transform(cropped_img_L).unsqueeze(0)
@@ -359,6 +360,8 @@ def on_message(client, userdata, msg):
     result_dict = {"left": str(result_L), "right":str(result_R)}
     logger.info(f'Inference result(L / R): {result_dict}')
     print(f'Inference result(L / R): {result_dict}')
+    # 저장된 이미지 삭제
+    #os.remove(img_path)
     
     # mqtt pub
     client.publish(TOPIC_OUTPUT, json.dumps(result_dict))

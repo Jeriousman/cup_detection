@@ -9,3 +9,4 @@ gdown https://drive.google.com/uc?id=1QGciGIkxYi5bE4BjbXI14uNA2G-i0QQm
 sudo cp /home/sdt/worksapce/mlmv/cup_detection/cup_detection.service /etc/systemd/system/
 sudo systemctl enable cup_detection.service
 sudo systemctl start cup_detection.services
+echo "설치 완료!"

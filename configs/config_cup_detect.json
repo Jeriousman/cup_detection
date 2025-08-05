@@ -13,5 +13,12 @@
     "target_zoom": "30",
     "return_pan": "300",
     "return_tilt": "480",
-    "return_zoom": "10"
+    "return_zoom": "10",
+    "mqtt_broker": "192.168.190.84",
+    "mqtt_port": 8883,
+    "topic_input": "ml/cup_detection",
+    "topic_output": "ml/cup_detection/result",
+    "ca_file_path": "./rootCa.crt",
+    "crt_file_path": "./server.crt",
+    "key_file_path": "./server.key"
 }

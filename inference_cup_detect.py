@@ -62,6 +62,7 @@ class PTZ_cam():
         self.set_url = f"http://{self.cam_ip}/ISAPI/PTZCtrl/channels/1/absolute"
         self.auth = HTTPDigestAuth(self.username, self.password)
 
+
     def search_ptz_ip(self):
         try:
             API_URL = f"http://{self.nvr_ip}/ISAPI/ContentMgmt/InputProxy/channels"
@@ -294,14 +295,16 @@ cam = PTZ_cam()
 ###################################################
 #                 MQTT setting                    #
 ###################################################
+with open('./configs/config_cup_detect.json', 'r') as f:
+    mqtt_info = json.load(f)
 
-BROKER = "192.168.190.84"
-PORT = 8883
-TOPIC_INPUT = "ml/cup_detection"
-TOPIC_OUTPUT = "ml/cup_detection/result"
-CA_FILE = "./rootCa.crt"
-CRT_FILE = "./server.crt"
-KEY_FILE = "./server.key"
+BROKER = mqtt_info["mqtt_broker"]
+PORT = mqtt_info["mqtt_port"]
+TOPIC_INPUT = mqtt_info["topic_input"]
+TOPIC_OUTPUT = mqtt_info["topic_output"]
+CA_FILE = mqtt_info["ca_file_path"]
+CRT_FILE = mqtt_info["crt_file_path"]
+KEY_FILE = mqtt_info["key_file_path"]
 
 
 def on_connect(client, userdata, flags, rc):

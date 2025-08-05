@@ -1,6 +1,5 @@
 import glob
 from PIL import Image
-import matplotlib.pyplot as plt
 import random
 import os
 import time

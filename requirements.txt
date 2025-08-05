@@ -7,7 +7,6 @@ torchaudio==2.1.2
 timm
 paho-mqtt
 numpy==1.23.4
-transformers
 xmltodict
 gdown
-matplotlib
+

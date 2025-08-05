@@ -3,7 +3,7 @@ Description=cup_detection
 
 [Service]
 Type=simple
-ExecStart=/home/sdt/workspace/mlmv/cup_detection/venv/bin/python3 /home/sdt/worksapce/mlmv/cup_detection/inference_cup_detect.py
+ExecStart=/home/sdt/workspace/mlmv/cup_detection/venv/bin/python3 /home/sdt/workspace/mlmv/cup_detection/inference_cup_detect.py
 StandardError=file:/var/log/cup_detection_error.log
 Restart=on-failure
 RestartSec=5

@@ -8,3 +8,4 @@
 4. install 파일 권한 부여 및 실행  
 	`chmod 777 install.sh`  
 	`sudo ./install.sh`  
+5. install 파일 내 인증서 위치는 추후 변경될 수 있음

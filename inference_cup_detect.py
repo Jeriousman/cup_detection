@@ -146,28 +146,39 @@ class PTZ_cam():
             logger.info(traceback.format_exc())
             
     
-    def set_ptz(self, pan, tilt, zoom):
-    # pan, tilt, zoom 값을 입력받아서 해당 수치를 적용하여 cam을 조정
+    def init_ptz(self):
+    # 카메라가 물리적으로 이동된 경우 pan. tilt, zoom 값이 실제와 달라지기 때문에 초기화 과정이 필요  
         try:
-            xml_data = f"""<PTZData>
-                    <AbsoluteHigh>
-                        <azimuth>{pan}</azimuth>
-                        <elevation>{tilt}</elevation>
-                        <absoluteZoom>{zoom}</absoluteZoom>
-                    </AbsoluteHigh>
-                </PTZData>"""
-
-
-            # JSON 형식으로 POST 요청을 보냄
-            response = requests.put(
-                self.set_url,
-                auth=self.auth,
-                headers={'Content-Type': 'application/xml'},
-                data=xml_data
-            )
-            # 응답 상태 코드와 내용 출력
-            logger.info(f"Response Status Code: {response.status_code}")
-            #print("Response Text:", response.text)
+            pan_range = [0, 3550]
+            tilt_range = [0, 900]
+            zoom_range = [10, 40]
+            target_range = ["Min", "Max"]
+            for pan, tilt, zoom, target in zip(pan_range, tilt_range, zoom_range, target_range):
+                xml_data = f"""<PTZData>
+                        <AbsoluteHigh>
+                            <azimuth>{pan}</azimuth>
+                            <elevation>{tilt}</elevation>
+                            <absoluteZoom>{zoom}</absoluteZoom>
+                            <panSpeed>1</panSpeed>
+                            <tiltSpeed>1</tiltSpeed>
+                        </AbsoluteHigh>
+                    </PTZData>"""
+                # JSON 형식으로 POST 요청을 보냄
+                response = requests.put(
+                    self.set_url,
+                    auth=self.auth,
+                    headers={'Content-Type': 'application/xml'},
+                    data=xml_data
+                )
+                # 응답 상태 코드와 내용 출력
+                logger.info(f"Init cam({target}) Response Status Code: {response.status_code}")
+                while True:
+                    pan_st, tilt_st, zoom_st = self.get_ptz_status()
+                    if int(pan_st) == pan and int(tilt_st) == tilt and int(zoom_st) == zoom:
+                        break
+                    else:
+                        time.sleep(0.5)
+            logger.info("Successfully initialize PTZ camera!")
         except:
             logger.info(traceback.format_exc())
         
@@ -258,8 +269,8 @@ class Model():
         cropped_img_L = image.crop((int(image.width*0.08), 0, int(image.width*0.45), image.height*0.8))
         cropped_img_R = image.crop((int(image.width*0.516), 0, int(image.width*0.85), image.height*0.8))
         
-        #cropped_img_L.save(f'{RESULT_FOLDER}/cropped_img_L.jpg')
-        #cropped_img_R.save(f'{RESULT_FOLDER}/cropped_img_R.jpg')
+        cropped_img_L.save(f'{RESULT_FOLDER}/cropped_img_L.jpg')
+        cropped_img_R.save(f'{RESULT_FOLDER}/cropped_img_R.jpg')
 
 
         t_image_L = self.transform(cropped_img_L).unsqueeze(0)
@@ -324,9 +335,12 @@ def on_message(client, userdata, msg):
             message = msg.payload.decode()
             print(f"Message received on topic '{msg.topic}': {message}")
             logger.info(f"Message received on topic '{msg.topic}': {message}")
-            
+
             start_cam = time.time()
-            
+            # ptz 카메라 초기화
+            logger.info(f"Start initialize PTZ cam!")
+            cam.init_ptz()
+
             # 타겟 포인트로 이동
             cam.target_set_ptz()
             time.sleep(2.5)

@@ -5,7 +5,7 @@ sleep 1
 pip install -r requirements.txt
 mkdir /home/sdt/workspace/mlmv/cup_detection/weights
 cd /home/sdt/workspace/mlmv/cup_detection/weights
-gdown https://drive.google.com/uc?id=1QGciGIkxYi5bE4BjbXI14uNA2G-i0QQm
+gdown https://drive.google.com/uc?id=1OEpvSaMMxxYLdzvafa6Cu2RBCh6-7PRl
 cd /home/sdt/workspace/mlmv/cup_detection
 sudo cp /home/sdt/Workspaces/beat_spc_common/certs/rootCa.crt ./
 sudo cp /home/sdt/Workspaces/beat_spc_common/certs/server.crt ./
